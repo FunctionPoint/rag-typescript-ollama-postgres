@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "esNext",
+	"module": "NodeNext",
+	"rootDir": "src",
+	"outDir": "out",
+	"types": [ "node" ],
+	"strict": true,
+	"sourceMap": true,
+	"skipLibCheck": true,
+	"forceConsistentCasingInFileNames": true
+  }
+}
