@@ -12,7 +12,7 @@ First the best matching documents are retrieved from the vector store.\
 Then the matching documents are attached to the query to a normal LLM,\
 producing a human readable result.
 
-Tools used are: VSCode, TypeScript, Ollama, Postgres, pgvector, pgAdmin.
+Tools used are: VSCode, TypeScript, Node.js, Ollama, Postgres, pgvector, pgAdmin.
 
 # Getting started
 
