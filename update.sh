@@ -5,28 +5,16 @@ set -e
 # Set working directory to script directory.
 cd "$(dirname "$0")"
 
-# Ask confirmation
+echo "==== Updating: TestRag"
 
-echo "This script will update all dependencies of Node.js projects to the latest versions"
-read -p "To you want to continue? (y/N) " confirm
 if
-	[[ ! $confirm == [yY] ]]
+	[[ ! "$1" == "-y" ]]
 then
-	echo "Aborted."
+	echo "Script must be called with argument '-y' to update."
+	echo "Aborting."
 	exit 1
 fi
 
-# Perform updates
+npx npm-check-updates -u --cooldown 7d
+./install.sh
 
-cwd=$(pwd)
-
-echo "Updating..."
-
-# Installed packages must be at least a week old
-cooldown="--cooldown 7d"
-
-npx npm-check-updates -u $cooldown
-npm install
-
-echo "==== Updates successful"
-echo "To update all global npm dependencies type: npm -g update"

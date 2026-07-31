@@ -1,10 +1,10 @@
-import { Pool, Client } from "pg";
+import * as pg from "pg";
 
 export class PostgresRagStore
 {
 	config: string;
 	table: string;
-	client!: Client;
+	client!: pg.Client;
 
 	constructor( config: string, tableName: string )
 	{
@@ -14,7 +14,7 @@ export class PostgresRagStore
 
 	async connect()
 	{
-		this.client = new Client( this.config );
+		this.client = new pg.Client( this.config );
 		await this.client.connect();
 	}
 

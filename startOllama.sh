@@ -1,5 +1,4 @@
 #!/bin/bash
-# Start Node server.
 
 # Exit script if a step fails
 set -e
