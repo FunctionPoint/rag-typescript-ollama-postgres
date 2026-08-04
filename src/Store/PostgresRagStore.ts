@@ -1,15 +1,15 @@
 import * as pg from "pg";
+import { RagStore } from "./RagStore.js";
 
-export class PostgresRagStore
+export class PostgresRagStore extends RagStore
 {
 	config: string;
-	table: string;
 	client!: pg.Client;
 
-	constructor( config: string, tableName: string )
+	constructor( config: string )
 	{
+		super();
 		this.config = config;
-		this.table = tableName;
 	}
 
 	async connect()
@@ -25,7 +25,7 @@ export class PostgresRagStore
 
 	async deleteDocuments()
 	{
-		const query = "DELETE FROM " + this.table;
+		const query = "DELETE FROM documents";
 		await this.client.query( query );
 	}
 

@@ -10,4 +10,5 @@ set -o allexport
 source .env
 set +o allexport
 
-node out/main.js
+node out/main.js -index
+

@@ -1,5 +1,8 @@
-import { OllamaRag } from './OllamaRag.js';
-import { PostgresRagStore } from './PostgresRagStore.js';
+import { OllamaRag } from './Model/OllamaRag.js';
+import { RagStore } from './Store/RagStore.js';
+import { SqliteRagStore } from './Store/SqliteRagStore.js';
+import { PostgresRagStore } from './Store/PostgresRagStore.js';
+
 import * as fs from 'node:fs';
 
 export class RagApp
@@ -9,23 +12,39 @@ export class RagApp
 	async start()
 	{
 		await this.createRag();
+
 		if( process.argv.includes( "-index" ) )
 			await this.indexDocuments();
-		else
-			await this.queryRag();
+
+		await this.queryRag();
+
 		await this.end();
 	}
 
 	async createRag()
 	{
-		const storeConfig = this.getEnv( "POSTGRES_CONFIG" );
-		const storeTable = this.getEnv( "POSTGRES_TABLE" );
-		const store = new PostgresRagStore( storeConfig, storeTable );
+		const store = this.createStore();
 		await store.connect();
 
 		const ragModel = this.getEnv( "OLLAMA_MODEL" );
 		const ragEmbeddingModel = this.getEnv( "OLLAMA_EMBEDDING_MODEL" );
 		this.rag = new OllamaRag( store, ragModel, ragEmbeddingModel );
+	}
+
+	createStore(): RagStore
+	{
+		const config = this.getEnv( "STORE_CONFIG" );
+
+		const sqlitePrefix = "sqlite:";
+		if( config.toLowerCase().startsWith( sqlitePrefix ) ) {
+			const sqlitePath = config.substring( sqlitePrefix.length );
+			return new SqliteRagStore( sqlitePath );
+		}
+
+		if( config.toLocaleLowerCase().startsWith( "postgres:" ) )
+			return new PostgresRagStore( config );
+
+		throw Error( "Unknown database config: " + config );
 	}
 
 	getEnv( variable: string ): string
@@ -38,6 +57,7 @@ export class RagApp
 
 	async indexDocuments()
 	{
+		console.log( "Indexing documents..." );
 		await this.rag.deleteDocuments();
 
 		const text = fs.readFileSync( "documents.json", "utf8" );
@@ -45,7 +65,7 @@ export class RagApp
 		for( let document of documents )
 			await this.rag.insertDocument( document );
 
-		console.log( "Documents indexed." );
+		console.log( "Completed." );
 	}
 
 	async queryRag()

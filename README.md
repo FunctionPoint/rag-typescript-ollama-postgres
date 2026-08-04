@@ -1,4 +1,4 @@
-# RAG Node.js, TypeScript, Ollama, Postgres,
+# RAG Node.js, TypeScript, Ollama, SQLite, Postgres,
 
 This is an educational project implementing AI RAG.
 
@@ -12,7 +12,8 @@ First the best matching documents are retrieved from the vector store.\
 Then the matching documents are attached to the query to a normal LLM,\
 producing a human readable result.
 
-Tools used are: VSCode, TypeScript, Node.js, Ollama, Postgres, pgvector, pgAdmin.
+Tools used are: VSCode, TypeScript, Node.js, Ollama, SQLite\
+or Postgres with pgvector and pgAdmin.
 
 # Getting started
 

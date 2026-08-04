@@ -1,17 +1,19 @@
+import { Rag } from "./Rag.js";
+import { RagStore } from "../Store/RagStore.js";
 import ollama from "ollama";
-import { PostgresRagStore } from "./PostgresRagStore.js";
 
-export class OllamaRag
+export class OllamaRag extends Rag
 {
-	store: PostgresRagStore;
 	model: string;
 	embeddingModel: string;
+	store: RagStore;
 
-	constructor( store: PostgresRagStore, model: string, embeddingModel: string )
+	constructor( store: RagStore, model: string, embeddingModel: string )
 	{
-		this.store = store;
+		super();
 		this.model = model;
 		this.embeddingModel = embeddingModel;
+		this.store = store;
 	}
 
 	async deleteDocuments()
